@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" fill="none" role="img" aria-label="How NearNow works: go active, find a room, meet in person">
+  <rect width="1280" height="300" fill="#0a0a0b"/>
+
+  <!-- connecting line -->
+  <line x1="220" y1="150" x2="1060" y2="150" stroke="#232328" stroke-width="1.5" stroke-dasharray="2 6"/>
+
+  <!-- ===== Step 1: Go active ===== -->
+  <g transform="translate(213,150)">
+    <circle r="70" fill="#0a0a0b" stroke="#232328" stroke-width="1"/>
+    <circle r="40" stroke="#4ade80" stroke-opacity="0.25" fill="none"/>
+    <circle r="24" stroke="#4ade80" stroke-opacity="0.5" fill="none"/>
+    <g transform="translate(-10,-14)">
+      <path d="M10 0 C4 0 0 4 0 10 C0 18 10 28 10 28 C10 28 20 18 20 10 C20 4 16 0 10 0 Z" fill="#4ade80"/>
+      <circle cx="10" cy="9" r="3.5" fill="#0a0a0b"/>
+    </g>
+  </g>
+  <text x="213" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f4f4f5">Go active</text>
+  <text x="213" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Share a ~150m geohash. Never raw GPS.</text>
+  <text x="213" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#232a26" font-style="italic">01</text>
+
+  <!-- ===== Step 2: Find a room ===== -->
+  <g transform="translate(640,150)">
+    <circle r="70" fill="#0a0a0b" stroke="#232328" stroke-width="1"/>
+    <!-- node cluster -->
+    <g stroke="#4ade80" stroke-opacity="0.3" stroke-dasharray="1 4">
+      <line x1="0" y1="0" x2="-30" y2="-22"/>
+      <line x1="0" y1="0" x2="30" y2="-26"/>
+      <line x1="0" y1="0" x2="-26" y2="26"/>
+      <line x1="0" y1="0" x2="32" y2="22"/>
+    </g>
+    <g fill="#4ade80">
+      <circle cx="-30" cy="-22" r="3" fill-opacity="0.7"/>
+      <circle cx="30" cy="-26" r="3" fill-opacity="0.5"/>
+      <circle cx="-26" cy="26" r="3" fill-opacity="0.5"/>
+      <circle cx="32" cy="22" r="3" fill-opacity="0.7"/>
+      <circle r="8"/>
+    </g>
+  </g>
+  <text x="640" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f4f4f5">Find a room</text>
+  <text x="640" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">Real people nearby, sorted by walking distance.</text>
+  <text x="640" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#232a26" font-style="italic">02</text>
+
+  <!-- ===== Step 3: Meet IRL ===== -->
+  <g transform="translate(1067,150)">
+    <circle r="70" fill="#0a0a0b" stroke="#232328" stroke-width="1"/>
+    <!-- clock + meet -->
+    <circle r="34" stroke="#4ade80" stroke-opacity="0.2" fill="none"/>
+    <path d="M0 -46 A 46 46 0 0 1 40 23" stroke="#4ade80" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="-12" cy="4" r="5" fill="#4ade80"/>
+    <circle cx="12" cy="4" r="5" fill="#4ade80"/>
+    <line x1="-12" y1="4" x2="12" y2="4" stroke="#4ade80" stroke-width="1.5"/>
+  </g>
+  <text x="1067" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f4f4f5">Meet, fast</text>
+  <text x="1067" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#71717a">15 min–3 hr rooms. Gone by evening.</text>
+  <text x="1067" y="56" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#232a26" font-style="italic">03</text>
+</svg>
