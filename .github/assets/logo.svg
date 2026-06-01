@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" role="img" aria-label="getnearnow logo">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#141416"/>
+      <stop offset="100%" stop-color="#0a0a0b"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#4ade80" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background (full-bleed so circle-crop looks clean) -->
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="220" fill="url(#halo)"/>
+
+  <!-- centre of composition ~ (512, 500) -->
+  <g>
+    <!-- faint globe latitudes behind -->
+    <g stroke="#4ade80" fill="none" stroke-opacity="0.10">
+      <ellipse cx="512" cy="500" rx="320" ry="96"/>
+      <ellipse cx="512" cy="500" rx="320" ry="200"/>
+    </g>
+
+    <!-- radar rings -->
+    <circle cx="512" cy="500" r="312" stroke="#4ade80" stroke-opacity="0.10" stroke-width="3" fill="none"/>
+    <circle cx="512" cy="500" r="232" stroke="#4ade80" stroke-opacity="0.18" stroke-width="3" fill="none"/>
+    <circle cx="512" cy="500" r="150" stroke="#4ade80" stroke-opacity="0.32" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- location pin (Material-style path scaled ×22, centred) -->
+  <g transform="translate(248,200) scale(22)">
+    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="url(#pin)"/>
+  </g>
+  <!-- dark cut-out in the pin head -->
+  <circle cx="512" cy="398" r="52" fill="#0a0a0b"/>
+  <!-- live core -->
+  <circle cx="512" cy="398" r="20" fill="#4ade80"/>
+</svg>

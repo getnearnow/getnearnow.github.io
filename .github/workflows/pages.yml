@@ -3,9 +3,6 @@ name: Deploy web to GitHub Pages
 on:
   push:
     branches: [main]
-    paths:
-      - 'apps/web/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -30,16 +27,25 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci --prefix ../..
-      - name: Build (Pages base path)
+      - name: Compute base path
+        id: base
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          if [[ "$REPO" == *.github.io ]]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"          # user/org page -> root
+          else
+            echo "base=/$REPO/" >> "$GITHUB_OUTPUT"    # project page -> /<repo>/
+          fi
+      - name: Build
         run: npm run build
         env:
-          GITHUB_PAGES: 'true'
+          VITE_BASE: ${{ steps.base.outputs.base }}
           # Public surfaces (landing, /pitch, /demo) are self-contained.
           # Backend-bound screens degrade gracefully on the static host.
           VITE_API_URL: https://api.nearnow.app
           VITE_SUPABASE_URL: https://placeholder.supabase.co
           VITE_SUPABASE_ANON_KEY: placeholder
-      - name: SPA fallback (deep links like /NearNow/pitch)
+      - name: SPA deep-link fallback
         run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -3,9 +3,11 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path';
 
-// On GitHub Pages the app is served from https://<user>.github.io/NearNow/,
-// so assets + router must live under /NearNow/. Local dev stays at '/'.
-const base = process.env.GITHUB_PAGES ? '/NearNow/' : '/';
+// Base path is injected by CI (VITE_BASE):
+//   user-page  getnearnow.github.io  -> '/'
+//   project    SAQLAINAP/NearNow      -> '/NearNow/'
+// Local dev and unset builds default to '/'.
+const base = process.env.VITE_BASE || '/';
 
 export default defineConfig({
   base,
