@@ -18,10 +18,13 @@ const queryClient = new QueryClient({
   },
 });
 
+// Honour Vite's base path (e.g. "/NearNow/" on GitHub Pages) for routing.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <App />
         <Toaster
           position="top-center"
